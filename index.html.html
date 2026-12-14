@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dishant Dutta | Math Portfolio</title>
+
+  <!-- Google Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Math/Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE LAYOUT & OVERFLOW GUARDRAILS
+       ===================================================================== */
+    html, body {
+      overflow-x: hidden;
+      background-color: #060714;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+
+    /* Fluid Responsive Typography (Prevents mobile horizontal overflow) */
+    .hero-title {
+      font-size: clamp(2.5rem, 8.5vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4.5vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    /* =====================================================================
+       COSMIC AURORA ANIMATED MESH BACKGROUND
+       ===================================================================== */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #101433 0%, #060714 68%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.34;
+      will-change: transform;
+    }
+
+    .orb-violet {
+      width: 52vw;
+      height: 52vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: -14%;
+      left: -10%;
+      background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+      animation: driftA 22s ease-in-out infinite alternate;
+    }
+
+    .orb-cyan {
+      width: 48vw;
+      height: 48vw;
+      max-width: 640px;
+      max-height: 640px;
+      top: 16%;
+      right: -12%;
+      background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+      animation: driftB 26s ease-in-out infinite alternate;
+    }
+
+    .orb-magenta {
+      width: 46vw;
+      height: 46vw;
+      max-width: 600px;
+      max-height: 600px;
+      bottom: -12%;
+      left: 16%;
+      background: radial-gradient(circle, #d946ef 0%, transparent 70%);
+      animation: driftC 24s ease-in-out infinite alternate;
+    }
+
+    .orb-amber {
+      width: 34vw;
+      height: 34vw;
+      max-width: 460px;
+      max-height: 460px;
+      bottom: 10%;
+      right: 10%;
+      opacity: 0.2;
+      background: radial-gradient(circle, #f59e0b 0%, transparent 70%);
+      animation: driftA 28s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes driftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(6vw, 5vh, 0) scale(1.12); }
+    }
+
+    @keyframes driftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-7vw, 7vh, 0) scale(1.08); }
+    }
+
+    @keyframes driftC {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(5vw, -6vh, 0) scale(1.14); }
+    }
+
+    /* Animated Gradient Headline Text */
+    .gradient-text-animated {
+      background: linear-gradient(120deg, #ffffff 0%, #c4b5fd 28%, #22d3ee 55%, #f0abfc 80%, #fde68a 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 7s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* =====================================================================
+       GLASSMORPHISM CARDS & INTERACTIVE SPOTLIGHT
+       ===================================================================== */
+    .glass-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(17, 24, 48, 0.8), rgba(9, 13, 30, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(139, 92, 246, 0.45);
+      box-shadow: 0 24px 60px -20px rgba(124, 58, 237, 0.3);
+    }
+
+    .mentor-card {
+      background: linear-gradient(145deg, rgba(88, 28, 135, 0.36), rgba(14, 116, 144, 0.26), rgba(9, 13, 30, 0.92));
+      border-color: rgba(167, 139, 250, 0.38);
+    }
+
+    /* Active Filter Pill */
+    .filter-pill.active {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 24px -6px rgba(124, 58, 237, 0.65);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violet-500/40 selection:text-white">
+
+  <!-- =====================================================================
+       BACKGROUND LAYERS: COSMIC AURORA + FULL-VIEWPORT FLOATING MATH CANVAS
+       ===================================================================== -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-violet"></div>
+    <div class="aurora-orb orb-cyan"></div>
+    <div class="aurora-orb orb-magenta"></div>
+    <div class="aurora-orb orb-amber"></div>
+  </div>
+  <canvas id="math-canvas" class="fixed inset-0 z-[1] pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       1. FLOATING GLASSY NAVBAR
+       ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4">
+    <nav class="max-w-6xl mx-auto rounded-2xl bg-slate-950/75 backdrop-blur-xl border border-white/10 px-4 sm:px-5 py-3 flex items-center justify-between shadow-2xl shadow-black/40">
+      <!-- Brand (Clean, no IOQM/BMO/IMO) -->
+      <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 flex items-center justify-center font-mono font-bold text-white text-sm shadow-lg shadow-violet-500/30 group-hover:scale-105 transition-transform">
+          ∑D
+        </div>
+        <span class="font-display font-bold text-white tracking-tight text-base sm:text-lg">Dishant Dutta</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-1.5">
+        <a href="#about" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all">About</a>
+        <a href="#certificates" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all">Certificates</a>
+        <a href="#notes" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all">LaTeX Notes</a>
+        <a href="#contact" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-all">Contact</a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+              class="md:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-colors">
+        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-white/10 p-3 shadow-2xl">
+      <div class="flex flex-col gap-1">
+        <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">About</a>
+        <a href="#certificates" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">Certificates</a>
+        <a href="#notes" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">LaTeX Notes</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+       ===================================================================== -->
+  <main class="relative z-10">
+
+    <!-- ===================================================================
+         2. HERO SECTION (#hero)
+         =================================================================== -->
+    <section id="hero" class="min-h-[88vh] flex items-center pt-28 pb-16 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto w-full text-center">
+        <!-- Bold Vibrant Gradient Headline -->
+        <h1 class="hero-title font-display font-bold mb-5">
+          <span class="gradient-text-animated">Dishant Dutta</span>
+        </h1>
+
+        <!-- Tagline Directly Below Name (NO IOQM/BMO/IMO) -->
+        <p class="text-base sm:text-xl md:text-2xl text-slate-200 font-medium max-w-3xl mx-auto mb-9 leading-relaxed">
+          Class 8 Student <span class="text-violet-400 mx-1">•</span>
+          Math Olympiad Competitor <span class="text-cyan-400 mx-1">•</span>
+          Chess Enthusiast <span class="text-fuchsia-400 mx-1">•</span>
+          Abacus Graduate
+        </p>
+
+        <!-- Two Vibrant CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-10">
+          <a href="#certificates"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-500 hover:brightness-110 shadow-xl shadow-violet-600/30 transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span>Explore Certificates</span>
+          </a>
+          <a href="#notes"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-semibold text-slate-100 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-cyan-400/40 backdrop-blur-md transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Read LaTeX Notes</span>
+          </a>
+        </div>
+
+        <!-- Compact Glass Stat Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/15 backdrop-blur-md text-xs sm:text-sm font-mono text-slate-100">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span>7 International Certificates</span>
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/10 border border-amber-400/30 backdrop-blur-md text-xs sm:text-sm font-mono text-amber-200">
+            <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>4 Gold Awards</span>
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-fuchsia-500/10 border border-fuchsia-400/30 backdrop-blur-md text-xs sm:text-sm font-mono text-fuchsia-200">
+            <svg class="w-4 h-4 text-fuchsia-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>2 LaTeX Volumes</span>
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-400/30 backdrop-blur-md text-xs sm:text-sm font-mono text-emerald-200">
+            <span class="text-emerald-400 text-base leading-none">♞</span>
+            <span>Chess.com Player</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. ABOUT ME (BENTO GRID) (#about)
+         =================================================================== -->
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-cyan-400 block mb-2">// 01. About Me</span>
+          <h2 class="section-title font-display font-bold text-white">Problem Solver &amp; Proof Builder</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Main Bio Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8 lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-300 mb-4">
+                <svg class="w-3.5 h-3.5 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Class 8 • St. George's School</span>
+              </span>
+              <h3 class="text-xl sm:text-2xl font-display font-bold text-white mb-4">Driven by Curiosity &amp; Olympiad Math</h3>
+              <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                I am <span class="text-white font-semibold">Dishant Dutta</span>, a Class 8 student, Abacus graduate, and chess enthusiast with a deep love for problem-solving and olympiad mathematics. I spend my time tackling challenging problems across combinatorics, number theory, algebra, and geometry, and I typeset my favorite concepts and solutions into clean LaTeX study notes. Right now, I am preparing for IOQM and aiming for international stages like the IMO and BMO while competing in math contests around the world. Outside math, you can usually find me playing chess online.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-violet-500/15 border border-violet-400/35 text-xs font-mono text-violet-200">Combinatorics</span>
+              <span class="px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/35 text-xs font-mono text-cyan-200">Number Theory</span>
+              <span class="px-3 py-1.5 rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/35 text-xs font-mono text-fuchsia-200">Algebra</span>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-xs font-mono text-amber-200">Geometry</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs font-mono text-slate-200">LaTeX + TikZ</span>
+            </div>
+          </div>
+
+          <!-- Mentorship Callout Card -->
+          <div class="glass-card mentor-card rounded-3xl p-6 sm:p-8 lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/25 border border-violet-400/40 text-xs font-mono text-violet-200 mb-4">
+                <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Open to Mentorship</span>
+              </span>
+              <h3 class="text-xl sm:text-2xl font-display font-bold text-white mb-3">Seeking a Math Olympiad Mentor</h3>
+              <p class="text-slate-200/90 text-sm sm:text-base leading-relaxed mb-6">
+                Actively seeking a math olympiad mentor to guide my preparation for <span class="text-white font-semibold">IOQM, BMO, and IMO</span>.
+              </p>
+            </div>
+            <a href="#contact"
+               class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-semibold text-sm text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 shadow-lg shadow-violet-600/30 transition-all">
+              <span>Connect With Me</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+          <!-- Live Chess.com Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 lg:col-span-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-400 text-3xl shrink-0">
+                ♞
+              </div>
+              <div>
+                <div class="flex items-center gap-2.5 mb-1">
+                  <h3 class="text-lg sm:text-xl font-display font-bold text-white">Chess.com Profile</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-mono text-emerald-300">ID: DishantDutta</span>
+                </div>
+                <!-- Live Rating Badges Container -->
+                <div id="chess-stats-container" class="flex flex-wrap gap-2 mt-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
+                    Loading live Chess.com ratings...
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://www.chess.com/member/dishantdutta" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 shadow-lg shadow-emerald-500/15 transition-all shrink-0">
+              <span>Challenge me on Chess.com</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. MATH ACHIEVEMENTS & CERTIFICATES GALLERY (#certificates)
+         =================================================================== -->
+    <section id="certificates" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-amber-400 block mb-2">// 02. Verified Honors</span>
+            <h2 class="section-title font-display font-bold text-white">Math Certificates</h2>
+          </div>
+
+          <!-- Interactive Filter Pills -->
+          <div id="filter-pills" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-pill active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/15 bg-white/5 text-slate-200 transition-all">
+              All
+            </button>
+            <button type="button" data-filter="gold" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 transition-all">
+              Gold &amp; Honors
+            </button>
+            <button type="button" data-filter="participation" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 transition-all">
+              Participation
+            </button>
+          </div>
+        </div>
+
+        <!-- Production-Ready Certificates Grid (No uploader bar, no 7/7 counter) -->
+        <div id="certificates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated cleanly via JS from CERTIFICATES array -->
+        </div>
+
+        <!-- Early Milestones (Class 3) Compact Text-Only Strip -->
+        <div class="mt-10 glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <svg class="w-4 h-4 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <h3 class="font-mono text-xs sm:text-sm uppercase tracking-widest text-violet-300 font-semibold">Early Milestones</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-3.5">
+              <p class="font-mono text-xs text-violet-300 font-semibold mb-1">SOF Olympiads (Class 3)</p>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">International Rank 3 in SOF IMO (Mathematics), NSO (Science), and IEO (English)</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-3.5">
+              <p class="font-mono text-xs text-violet-300 font-semibold mb-1">SOF IGKO (Class 3)</p>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">Zonal Rank 1 (General Knowledge)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. LATEX NOTES LIBRARY (#notes) — STATICALLY RENDERED IN HTML
+         =================================================================== -->
+    <section id="notes" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-fuchsia-400 block mb-2">// 03. Study Library</span>
+          <h2 class="section-title font-display font-bold text-white mb-3">LaTeX Study Notes</h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+            Olympiad-level concepts, diagrams, and rigorous step-by-step proofs typeset in LaTeX.
+          </p>
+        </div>
+
+        <!-- Two Vibrant Side-by-Side Glassmorphism Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Volume 01: Inequalities -->
+          <article class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/35 text-xs font-mono font-semibold text-violet-300">
+                  Algebra
+                </span>
+                <span class="px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/35 text-xs font-mono font-semibold text-fuchsia-300">
+                  LaTeX Typeset
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-display font-bold text-white mb-3">
+                Volume 01: Inequalities
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                Structured Olympiad-style notes covering foundational and algebraic inequalities with worked proofs and practice exercises.
+              </p>
+
+              <!-- Exact Subtopics Checklist -->
+              <ul class="space-y-2.5 mb-7">
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Linear &amp; Algebraic Inequalities</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Triangle &amp; Side-Length Inequalities</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Classical Olympiad Inequality Techniques</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Structured Problem Sets &amp; Step-by-Step Solutions</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-white/10">
+              <a href="notes/inequalities.pdf" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 shadow-lg shadow-violet-600/20 transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>Read PDF</span>
+              </a>
+              <a href="notes/inequalities.pdf" download
+                 class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/15 transition-all">
+                <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download PDF</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Volume 02: Sides and Angles of a Triangle -->
+          <article class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-xs font-mono font-semibold text-cyan-300">
+                  Olympiad Geometry
+                </span>
+                <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-xs font-mono font-semibold text-amber-300">
+                  LaTeX + TikZ
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-display font-bold text-white mb-3">
+                Volume 02: Sides and Angles of a Triangle
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                Comprehensive geometry study guide featuring TikZ diagrams, core lemmas, and rigorous Olympiad proofs.
+              </p>
+
+              <!-- Exact Subtopics Checklist -->
+              <ul class="space-y-2.5 mb-7">
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Basic Knowledge &amp; Interior/Exterior Angle Sum Properties</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Triangle Inequality &amp; Side-Angle Relationships</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Isosceles Triangle Chains &amp; Angle Bisector Lemmas</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Auxiliary Constructions &amp; Basic Proportionality Theorem</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Q&amp;A &amp; Rigorous Step-by-Step Olympiad Proofs</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-white/10">
+              <a href="notes/sides-and-angles-of-a-triangle.pdf" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 shadow-lg shadow-violet-600/20 transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>Read PDF</span>
+              </a>
+              <a href="notes/sides-and-angles-of-a-triangle.pdf" download
+                 class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/15 transition-all">
+                <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download PDF</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Subtle Coming Soon Banner -->
+        <div class="mt-6 rounded-2xl border border-dashed border-white/20 bg-white/[0.03] backdrop-blur-md px-5 py-4 text-center">
+          <p class="text-xs sm:text-sm font-mono text-slate-300">
+            More LaTeX volumes coming soon...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. CONTACT & FOOTER (#contact)
+         =================================================================== -->
+    <section id="contact" class="pt-16 pb-12 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-7 sm:p-10 text-center">
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-cyan-400 block mb-2">// 04. Connect</span>
+          <h2 class="section-title font-display font-bold text-white mb-3">Let's Talk Math or Chess</h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8">
+            Whether you are a Math Olympiad mentor, fellow competitor, or chess player, feel free to reach out!
+          </p>
+
+          <!-- Contact Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+            <a href="https://www.linkedin.com/in/dishantdutta/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 transition-all hover:-translate-y-0.5">
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://www.chess.com/member/dishantdutta" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-400/35 transition-all hover:-translate-y-0.5">
+              <span>Chess.com</span>
+            </a>
+            <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-100 border border-white/15 transition-all hover:-translate-y-0.5">
+              <span>GitHub</span>
+            </a>
+            <a href="mailto:your@email.com"
+               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-100 border border-white/15 transition-all hover:-translate-y-0.5">
+              <span>Email</span>
+            </a>
+          </div>
+
+          <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+            <p>© <span id="footer-year">2026</span> Dishant Dutta. All rights reserved.</p>
+            <a href="#hero"
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-colors">
+              <span>Back to Top</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FULL-SCREEN LIGHTBOX MODAL FOR CERTIFICATES
+       ===================================================================== -->
+  <div id="cert-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/90 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div id="lightbox-backdrop" class="absolute inset-0"></div>
+
+    <div class="relative z-10 w-full max-w-4xl max-h-[92vh] rounded-3xl bg-slate-900/95 border border-white/15 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/10">
+        <div class="min-w-0">
+          <h3 id="lightbox-title" class="text-base sm:text-lg font-display font-bold text-white truncate"></h3>
+          <p id="lightbox-subtitle" class="text-xs font-mono text-slate-400 truncate"></p>
+        </div>
+        <button id="lightbox-close" type="button" aria-label="Close certificate preview"
+                class="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 transition-colors shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Image Body -->
+      <div class="flex-1 overflow-auto p-4 sm:p-6 flex items-center justify-center bg-slate-950/80 min-h-[260px]">
+        <img id="lightbox-img" src="" alt="Certificate Full View" class="max-w-full max-h-[65vh] object-contain rounded-xl shadow-2xl hidden" />
+        <div id="lightbox-fallback" class="hidden text-center p-6 max-w-md">
+          <p class="text-sm text-slate-300 mb-2">Certificate image preview unavailable in this environment.</p>
+          <p id="lightbox-path" class="font-mono text-xs text-cyan-300"></p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-white/10 bg-slate-900/90">
+        <span id="lightbox-award" class="text-xs sm:text-sm font-mono text-amber-300 font-semibold"></span>
+        <a id="lightbox-pdf-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 transition-all">
+          <span>Download PDF</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    /* =====================================================================
+       VERIFIED CERTIFICATES DATA (All 7 real competitions)
+       ===================================================================== */
+    const CERTIFICATES = [
+      {
+        id: "clmc-2026",
+        title: "Canada Lynx Mathematical Competition (CLMC) 2026",
+        badge: "Gold Award",
+        awardDetail: "International Championship & International Grade 8",
+        category: "gold",
+        subtitle: "Canadian Mathematical Society (CMS) • 2026",
+        img: "certificates/clmc-2026.jpg",
+        pdf: "certificates/clmc-2026.pdf",
+      },
+      {
+        id: "bmmt-2026",
+        title: "Berkeley mini Math Tournament (BmMT) 2026 Online",
+        badge: "Distinguished Honorable Mention",
+        awardDetail: "Individual Round",
+        category: "gold",
+        subtitle: "Hosted by UC Berkeley (834 participants) • June 2026",
+        img: "certificates/bmmt-2026.jpg",
+        pdf: "certificates/bmmt-2026.pdf",
+      },
+      {
+        id: "timo-2025",
+        title: "Thailand International Mathematical Olympiad (TIMO) 2025-2026",
+        badge: "Gold Award",
+        awardDetail: "Heat Round, Secondary 1",
+        category: "gold",
+        subtitle: "International Math Olympiad • Dec 2025",
+        img: "certificates/timo-2025.jpg",
+        pdf: "certificates/timo-2025.pdf",
+      },
+      {
+        id: "wmi-2026",
+        title: "World Mathematics Invitational (WMI) 2026",
+        badge: "Gold Award",
+        awardDetail: "India Preliminary Round, Grade 7",
+        category: "gold",
+        subtitle: "World Mind Innovation League (WMIL) • 2026",
+        img: "certificates/wmi-2026.jpg",
+        pdf: "certificates/wmi-2026.pdf",
+      },
+      {
+        id: "aimo-2026",
+        title: "Asia International Mathematical Olympiad (AIMO) Open 2026",
+        badge: "Gold Honor",
+        awardDetail: "Trial Round, Grade 7",
+        category: "gold",
+        subtitle: "AIMO Union & Global Olympiads Academy • May 2026",
+        img: "certificates/aimo-2026.png",
+        pdf: "certificates/aimo-2026.pdf",
+      },
+      {
+        id: "amc8-2026",
+        title: "American Mathematics Competition 8 (AMC 8) 2026",
+        badge: "Participation",
+        awardDetail: "Certificate of Participation",
+        category: "participation",
+        subtitle: "Mathematical Association of America (MAA) • 2026",
+        img: "certificates/amc8-2026.png",
+        pdf: "certificates/amc8-2026.pdf",
+      },
+      {
+        id: "yimo-2026",
+        title: "Youth International Math Olympiad (YIMO) 2026",
+        badge: "Participation",
+        awardDetail: "Certificate of Participation",
+        category: "participation",
+        subtitle: "International Youth Math Competition • May 2026",
+        img: "certificates/yimo-2026.jpg",
+        pdf: "certificates/yimo-2026.pdf",
+      },
+    ];
+
+    /* =====================================================================
+       RENDER CERTIFICATES GALLERY
+       ===================================================================== */
+    function renderCertificates(filter = "all") {
+      const grid = document.getElementById("certificates-grid");
+      if (!grid) return;
+
+      const list = filter === "all"
+        ? CERTIFICATES
+        : CERTIFICATES.filter((c) => c.category === filter);
+
+      grid.innerHTML = list.map((cert) => {
+        const isGold = cert.category === "gold";
+        const badgeStyle = isGold
+          ? "bg-amber-400/15 border-amber-400/40 text-amber-300"
+          : "bg-cyan-400/15 border-cyan-400/40 text-cyan-300";
+
+        return `
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group" data-cert-id="${cert.id}">
+            <!-- Clean 4:3 Certificate Image Frame -->
+            <div class="relative aspect-[4/3] w-full bg-slate-950/90 border-b border-white/10 p-2.5 flex items-center justify-center overflow-hidden">
+              <img
+                src="${cert.img}"
+                alt="${cert.title}"
+                loading="lazy"
+                class="cert-img w-full h-full object-contain rounded-lg cursor-pointer group-hover:scale-[1.02] transition-transform duration-300"
+              />
+              <!-- Graceful styled fallback only if image file is missing on preview -->
+              <div class="cert-fallback hidden absolute inset-2.5 rounded-xl border border-dashed border-white/15 bg-slate-900/75 p-4 flex flex-col items-center justify-center text-center">
+                <svg class="w-7 h-7 text-slate-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <p class="text-xs text-slate-400 mb-1">Certificate Image</p>
+                <p class="font-mono text-[11px] text-cyan-300/80 break-all">${cert.img}</p>
+              </div>
+            </div>
+
+            <!-- Competition Info Underneath -->
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full border text-[11px] font-mono font-semibold mb-2.5 ${badgeStyle}">
+                  ${cert.badge}
+                </span>
+                <h3 class="text-base sm:text-lg font-display font-bold text-white leading-snug mb-1.5">
+                  ${cert.title}
+                </h3>
+                <p class="text-xs text-slate-200 font-medium mb-1.5">${cert.awardDetail}</p>
+                <p class="text-xs text-slate-400 font-mono">${cert.subtitle}</p>
+              </div>
+
+              <!-- Zoom & Download PDF Buttons -->
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center gap-2.5">
+                <button type="button"
+                        class="cert-zoom-btn flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-violet-500/25 border border-white/15 hover:border-violet-400/40 text-xs font-mono font-semibold text-slate-200 transition-all">
+                  <svg class="w-3.5 h-3.5 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Zoom</span>
+                </button>
+                <a href="${cert.pdf}" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-violet-600/85 to-cyan-500/85 hover:from-violet-600 hover:to-cyan-500 text-xs font-mono font-semibold text-white transition-all">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Download PDF</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Attach image error/click handlers and zoom button listeners
+      grid.querySelectorAll("article[data-cert-id]").forEach((card) => {
+        const certId = card.dataset.certId;
+        const imgEl = card.querySelector(".cert-img");
+        const fallbackEl = card.querySelector(".cert-fallback");
+        const zoomBtn = card.querySelector(".cert-zoom-btn");
+
+        if (imgEl && fallbackEl) {
+          imgEl.addEventListener("error", () => {
+            imgEl.classList.add("hidden");
+            fallbackEl.classList.remove("hidden");
+          });
+          imgEl.addEventListener("click", () => openLightbox(certId));
+        }
+
+        if (zoomBtn) {
+          zoomBtn.addEventListener("click", () => openLightbox(certId));
+        }
+      });
+    }
+
+    /* =====================================================================
+       LIGHTBOX MODAL
+       ===================================================================== */
+    function openLightbox(certId) {
+      const cert = CERTIFICATES.find((c) => c.id === certId);
+      const modal = document.getElementById("cert-lightbox");
+      const imgEl = document.getElementById("lightbox-img");
+      const fallbackEl = document.getElementById("lightbox-fallback");
+      if (!cert || !modal || !imgEl || !fallbackEl) return;
+
+      document.getElementById("lightbox-title").textContent = cert.title;
+      document.getElementById("lightbox-subtitle").textContent = cert.subtitle;
+      document.getElementById("lightbox-award").textContent = `${cert.badge} — ${cert.awardDetail}`;
+      document.getElementById("lightbox-pdf-link").href = cert.pdf;
+      document.getElementById("lightbox-path").textContent = cert.img;
+
+      imgEl.classList.add("hidden");
+      fallbackEl.classList.add("hidden");
+
+      imgEl.onload = () => {
+        imgEl.classList.remove("hidden");
+        fallbackEl.classList.add("hidden");
+      };
+      imgEl.onerror = () => {
+        imgEl.classList.add("hidden");
+        fallbackEl.classList.remove("hidden");
+      };
+      imgEl.src = cert.img;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("cert-lightbox");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    /* =====================================================================
+       LIVE CHESS.COM STATS API
+       ===================================================================== */
+    async function loadChessStats() {
+      const container = document.getElementById("chess-stats-container");
+      if (!container) return;
+
+      try {
+        const res = await fetch("https://api.chess.com/pub/player/dishantdutta/stats");
+        if (!res.ok) throw new Error("Chess API unavailable");
+        const data = await res.json();
+
+        const stats = [];
+        if (data.chess_rapid && data.chess_rapid.last && data.chess_rapid.last.rating) {
+          stats.push({ label: "Rapid", rating: data.chess_rapid.last.rating });
+        }
+        if (data.chess_blitz && data.chess_blitz.last && data.chess_blitz.last.rating) {
+          stats.push({ label: "Blitz", rating: data.chess_blitz.last.rating });
+        }
+        if (data.chess_bullet && data.chess_bullet.last && data.chess_bullet.last.rating) {
+          stats.push({ label: "Bullet", rating: data.chess_bullet.last.rating });
+        }
+
+        if (stats.length > 0) {
+          container.innerHTML = stats.map((s) => `
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-xs sm:text-sm font-mono text-emerald-200">
+              <strong class="text-white">${s.label}:</strong> ${s.rating}
+            </span>
+          `).join("");
+          return;
+        }
+        throw new Error("No ratings found");
+      } catch (_err) {
+        container.innerHTML = `
+          <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs font-mono text-slate-300">
+            Active Player • View live ratings on Chess.com
+          </span>
+        `;
+      }
+    }
+
+    /* =====================================================================
+       FLOATING GLOWING MATH SYMBOLS CANVAS
+       ===================================================================== */
+    function initMathCanvas() {
+      const canvas = document.getElementById("math-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const SYMBOLS = [
+        "∑", "∫", "π", "∞", "Δ", "λ", "∀", "∂", "√", "θ", "α", "β", "φ",
+        "∈", "⊂", "≈", "≠", "≤", "≥", "⊥", "∠", "△"
+      ];
+
+      const COLORS = [
+        { fill: "rgba(34, 211, 238, 0.30)", glow: "rgba(34, 211, 238, 0.5)" },
+        { fill: "rgba(167, 139, 250, 0.32)", glow: "rgba(167, 139, 250, 0.5)" },
+        { fill: "rgba(232, 121, 249, 0.28)", glow: "rgba(232, 121, 249, 0.45)" },
+        { fill: "rgba(251, 191, 36, 0.24)", glow: "rgba(251, 191, 36, 0.4)" },
+      ];
+
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      const mouse = { x: -9999, y: -9999 };
+
+      function createParticles() {
+        const count = width < 768 ? 42 : 78;
+        particles = Array.from({ length: count }, () => ({
+          text: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          size: 15 + Math.random() * 19,
+          angle: (Math.random() - 0.5) * 0.45,
+          spin: (Math.random() - 0.5) * 0.0035,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        }));
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createParticles();
+      }
+
+      window.addEventListener("resize", resize);
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener("mouseleave", () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          // Soft mouse repulsion
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 115 && dist > 0.1) {
+            const force = (115 - dist) / 115;
+            p.x += (dx / dist) * force * 1.4;
+            p.y += (dy / dist) * force * 1.4;
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.spin;
+
+          if (p.x < -50) p.x = width + 50;
+          if (p.x > width + 50) p.x = -50;
+          if (p.y < -50) p.y = height + 50;
+          if (p.y > height + 50) p.y = -50;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.font = `600 ${p.size}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = p.color.fill;
+          ctx.shadowColor = p.color.glow;
+          ctx.shadowBlur = 10;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(p.text, 0, 0);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      animate();
+    }
+
+    /* =====================================================================
+       UI INTERACTIONS (MOBILE MENU, FILTER PILLS, LIGHTBOX)
+       ===================================================================== */
+    function initInteractions() {
+      // Mobile menu toggle
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const iconOpen = document.getElementById("menu-icon-open");
+      const iconClose = document.getElementById("menu-icon-close");
+
+      function closeMobileMenu() {
+        if (!mobileMenu || !menuBtn) return;
+        mobileMenu.classList.add("hidden");
+        menuBtn.setAttribute("aria-expanded", "false");
+        if (iconOpen) iconOpen.classList.remove("hidden");
+        if (iconClose) iconClose.classList.add("hidden");
+      }
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          menuBtn.setAttribute("aria-expanded", String(!isHidden));
+          if (iconOpen) iconOpen.classList.toggle("hidden", !isHidden);
+          if (iconClose) iconClose.classList.toggle("hidden", isHidden);
+        });
+      }
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      // Certificate Filter Pills
+      const filterPills = document.querySelectorAll(".filter-pill");
+      filterPills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter || "all";
+          filterPills.forEach((p) => p.classList.toggle("active", p === btn));
+          renderCertificates(filter);
+        });
+      });
+
+      // Lightbox Close Controls
+      const closeBtn = document.getElementById("lightbox-close");
+      const backdrop = document.getElementById("lightbox-backdrop");
+      if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+      if (backdrop) backdrop.addEventListener("click", closeLightbox);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+    }
+
+    /* =====================================================================
+       BOOTSTRAP ON WINDOW LOAD
+       ===================================================================== */
+    window.onload = function () {
+      const yearEl = document.getElementById("footer-year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      renderCertificates("all");
+      initInteractions();
+      loadChessStats();
+      initMathCanvas();
+    };
+  </script>
+</body>
+</html>
